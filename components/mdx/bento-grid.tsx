@@ -14,7 +14,7 @@ export function BentoGrid({ items }: { items: BentoItem[] }) {
       {items.map((item) => (
         <div
           key={item.title}
-          className="flex flex-col gap-2 rounded-2xl border border-white/[0.08] bg-surface p-5"
+          className="flex flex-col gap-2 rounded-2xl border border-fg/[0.08] bg-surface p-5"
         >
           <p className="text-[15px] font-semibold text-fg">{item.title}</p>
           <p className="text-sm leading-relaxed text-muted">{item.desc}</p>

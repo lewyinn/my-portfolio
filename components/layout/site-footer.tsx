@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="relative">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fg/20 to-transparent"
       />
       {/* Right padding keeps the links clear of the floating back-to-top button. */}
       <Container className="flex items-center justify-between gap-4 py-6 pr-20 text-[13px] text-muted md:pr-24">

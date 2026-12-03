@@ -171,17 +171,17 @@ const scenes: Record<string, Scene> = {
     tone: "text-deco-blue",
     dot: "stroke-deco-blue",
     slots: [
-      { style: { left: "7%", top: "16%" }, rotate: -5, icon: "globe" },
-      { style: { left: "4%", top: "46%" }, rotate: 4, icon: "search" },
-      { style: { left: "11%", top: "74%" }, rotate: -3, icon: "building" },
-      { style: { right: "8%", top: "14%" }, rotate: 4, icon: "growth" },
-      { style: { right: "4%", top: "46%" }, rotate: -6, icon: "edit" },
-      { style: { right: "12%", top: "74%" }, rotate: 3, icon: "mail" },
+      { style: { left: "5%", top: "16%" }, rotate: -5, icon: "globe" },
+      { style: { left: "3%", top: "46%" }, rotate: 4, icon: "search" },
+      { style: { left: "7%", top: "74%" }, rotate: -3, icon: "building" },
+      { style: { right: "6%", top: "14%" }, rotate: 4, icon: "growth" },
+      { style: { right: "3%", top: "46%" }, rotate: -6, icon: "edit" },
+      { style: { right: "8%", top: "74%" }, rotate: 3, icon: "mail" },
     ],
     decor: (
       <>
         <Pop
-          className="top-[24%] left-[17%] hidden md:block"
+          className="top-[24%] left-[13%]"
           from={{ scale: 0.6, rotate: -14 }}
           to={{ scale: 1, rotate: -6 }}
         >
@@ -194,7 +194,7 @@ const scenes: Record<string, Scene> = {
           </div>
         </Pop>
         <Pop
-          className="right-[22%] bottom-[20%] size-7"
+          className="right-[16%] bottom-[20%] size-7"
           from={{ x: 20, y: 20 }}
           to={{ x: 0, y: 0 }}
         >
@@ -202,7 +202,7 @@ const scenes: Record<string, Scene> = {
             <path d="M4 2l16 9-7 2-3 7z" />
           </svg>
         </Pop>
-        <Pop className="top-[16%] right-[18%] size-4" delay={0.05} float={14} duration={3}>
+        <Pop className="top-[16%] right-[14%] size-4" delay={0.05} float={14} duration={3}>
           <span className="block size-full rounded-full bg-deco-yellow" />
         </Pop>
       </>
@@ -219,17 +219,17 @@ const scenes: Record<string, Scene> = {
     tone: "text-deco-teal",
     dot: "stroke-deco-teal",
     slots: [
-      { style: { left: "5%", top: "22%" }, rotate: 6, icon: "phone" },
-      { style: { left: "10%", top: "52%" }, rotate: -4, icon: "bell" },
-      { style: { left: "4%", top: "78%" }, rotate: 3, icon: "pin" },
-      { style: { right: "6%", top: "24%" }, rotate: -5, icon: "download" },
-      { style: { right: "11%", top: "54%" }, rotate: 5, icon: "chat" },
-      { style: { right: "5%", top: "80%" }, rotate: -3, icon: "camera" },
+      { style: { left: "4%", top: "20%" }, rotate: 6, icon: "phone" },
+      { style: { left: "7%", top: "50%" }, rotate: -4, icon: "bell" },
+      { style: { left: "3%", top: "76%" }, rotate: 3, icon: "pin" },
+      { style: { right: "5%", top: "22%" }, rotate: -5, icon: "download" },
+      { style: { right: "8%", top: "52%" }, rotate: 5, icon: "chat" },
+      { style: { right: "4%", top: "78%" }, rotate: -3, icon: "camera" },
     ],
     decor: (
       <>
         <Pop
-          className="top-[14%] right-[19%] hidden md:block"
+          className="top-[14%] right-[14%]"
           from={{ y: -30, rotate: 20 }}
           to={{ y: 0, rotate: 8 }}
         >
@@ -238,12 +238,12 @@ const scenes: Record<string, Scene> = {
             <span className="absolute bottom-2 left-1/2 size-2 -translate-x-1/2 rounded-full border border-deco-teal" />
           </div>
         </Pop>
-        <Pop className="top-[20%] left-[19%]" delay={0.08}>
+        <Pop className="top-[20%] left-[15%]" delay={0.08}>
           <span className="flex size-7 items-center justify-center rounded-full bg-deco-teal text-xs font-bold text-ink">
             3
           </span>
         </Pop>
-        <Pop className="bottom-[16%] left-[24%] size-10" from={{ scale: 0.3 }} to={{ scale: 1 }}>
+        <Pop className="bottom-[16%] left-[16%] size-10" from={{ scale: 0.3 }} to={{ scale: 1 }}>
           <svg
             viewBox="0 0 40 40"
             fill="none"
@@ -270,17 +270,17 @@ const scenes: Record<string, Scene> = {
     tone: "text-deco-yellow",
     dot: "stroke-deco-yellow",
     slots: [
-      { style: { left: "6%", top: "28%" }, rotate: 4, icon: "dashboard" },
-      { style: { left: "12%", top: "56%" }, rotate: -5, icon: "database" },
-      { style: { left: "5%", top: "82%" }, rotate: 3, icon: "code" },
-      { style: { right: "9%", top: "12%" }, rotate: -4, icon: "lock" },
-      { style: { right: "4%", top: "40%" }, rotate: 6, icon: "users" },
-      { style: { right: "8%", top: "66%" }, rotate: -3, icon: "gear" },
+      { style: { left: "5%", top: "26%" }, rotate: 4, icon: "dashboard" },
+      { style: { left: "8%", top: "54%" }, rotate: -5, icon: "database" },
+      { style: { left: "4%", top: "78%" }, rotate: 3, icon: "code" },
+      { style: { right: "6%", top: "14%" }, rotate: -4, icon: "lock" },
+      { style: { right: "3%", top: "42%" }, rotate: 6, icon: "users" },
+      { style: { right: "7%", top: "70%" }, rotate: -3, icon: "gear" },
     ],
     decor: (
       <>
         <Pop
-          className="top-[14%] left-[16%] hidden md:flex"
+          className="top-[14%] left-[14%] flex"
           from={{ scaleY: 0 }}
           to={{ scaleY: 1 }}
         >
@@ -291,7 +291,7 @@ const scenes: Record<string, Scene> = {
           </div>
         </Pop>
         <Pop
-          className="right-[20%] bottom-[16%]"
+          className="right-[16%] bottom-[16%]"
           from={{ rotate: -45, scale: 0.6 }}
           to={{ rotate: 0, scale: 1 }}
         >
@@ -303,7 +303,7 @@ const scenes: Record<string, Scene> = {
           </div>
         </Pop>
         <Pop
-          className="top-[22%] right-[24%] hidden md:block"
+          className="top-[22%] right-[16%]"
           delay={0.06}
           from={{ y: -20 }}
           to={{ y: 0 }}
@@ -337,19 +337,19 @@ export function ServicesPanel({ services, labels }: ServicesPanelProps) {
       {/* Services Stage (holds complete description + Scope Tags) */}
       <div
         aria-live="polite"
-        className="relative min-h-[420px] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] md:min-h-[440px]"
+        className="surface-card relative min-h-[340px] overflow-hidden rounded-3xl md:min-h-[400px] lg:min-h-[440px]"
       >
         <svg
           key={`path-${current.cmd}`}
           aria-hidden="true"
           viewBox="0 0 1200 440"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 hidden size-full animate-fade-in motion-reduce:animate-none md:block"
+          className="pointer-events-none absolute inset-0 hidden size-full animate-fade-in text-fg/20 motion-reduce:animate-none lg:block"
         >
           <path
             d={scene.path}
             fill="none"
-            stroke="rgba(255,255,255,0.24)"
+            stroke="currentColor"
             strokeWidth="3"
             strokeDasharray="10 12"
             strokeLinecap="round"
@@ -369,7 +369,7 @@ export function ServicesPanel({ services, labels }: ServicesPanelProps) {
           />
         </svg>
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70 md:opacity-100">
           <span
             key={`blob-a-${current.cmd}`}
             className="absolute top-1/2 left-1/2 -mt-36 -ml-40 size-64 animate-fade-in motion-reduce:animate-none md:-mt-44 md:-ml-48 md:size-80"
@@ -391,12 +391,12 @@ export function ServicesPanel({ services, labels }: ServicesPanelProps) {
         <div
           key={`decor-${current.cmd}`}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden xl:block"
         >
           {scene.decor}
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
           {scene.slots.map((slot, i) => (
             <span
               key={`${current.cmd}-${slot.icon}-${i}`}
@@ -422,10 +422,10 @@ export function ServicesPanel({ services, labels }: ServicesPanelProps) {
         </div>
 
         {/* Stage Centered Title, Complete Description & Scope Tags */}
-        <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-4 px-6 py-12 text-center md:min-h-[440px]">
+        <div className="relative z-10 flex min-h-[340px] flex-col items-center justify-center gap-4 px-5 py-10 text-center sm:px-8 md:min-h-[400px] md:py-12 lg:min-h-[440px] lg:px-40 xl:px-56">
           <div
             key={current.cmd}
-            className="flex max-w-2xl animate-fade-rise flex-col items-center gap-4 motion-reduce:animate-none"
+            className="flex max-w-xl animate-fade-rise flex-col items-center gap-4 motion-reduce:animate-none lg:max-w-[540px] xl:max-w-[580px]"
           >
             <p className="font-mono text-[10px] tracking-[0.32em] text-muted uppercase md:text-[11px]">
               {labels.service} {current.num}
@@ -467,7 +467,7 @@ export function ServicesPanel({ services, labels }: ServicesPanelProps) {
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 rounded-2xl border bg-gradient-to-b from-white/[0.08] to-white/[0.015] transition-opacity duration-200 ${cardScene.cardBorder} ${
+                className={`pointer-events-none absolute inset-0 rounded-2xl border bg-gradient-to-b from-fg/[0.06] to-fg/[0.01] transition-opacity duration-200 ${cardScene.cardBorder} ${
                   isActive ? "opacity-100" : "opacity-0"
                 }`}
               />

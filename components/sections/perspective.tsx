@@ -43,7 +43,7 @@ export function Perspective() {
               <div className={sheenClass} />
               <div className="relative flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.18em] uppercase">
                 <span className="text-accent">{pillar.num}</span>
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-muted">
+                <span className="rounded-full border border-fg/10 bg-fg/[0.03] px-2.5 py-0.5 text-[10px] text-muted">
                   {pillar.badge}
                 </span>
               </div>

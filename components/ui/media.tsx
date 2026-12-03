@@ -49,7 +49,7 @@ export function Media({
         {/* Dot grid and the pixel mark as a watermark. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] [background-size:18px_18px]"
+          className="surface-dots absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
         <div
           aria-hidden="true"
@@ -61,7 +61,7 @@ export function Media({
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent"
         />
-        <span className="absolute bottom-4 left-4 rounded-full border border-white/10 bg-ink/85 px-3 py-1 text-[10px] tracking-[0.08em] text-muted">
+        <span className="absolute bottom-4 left-4 rounded-full border border-fg/10 bg-ink/85 px-3 py-1 text-[10px] tracking-[0.08em] text-muted">
           [{label}]
         </span>
       </div>

@@ -93,12 +93,12 @@ export function EditorialCover({
           <span className={`size-2 shrink-0 rounded-full ${tone.dot}`} />
         </div>
 
-        <div className="my-6 flex flex-col gap-3 rounded-xl border border-white/[0.07] bg-ink/70 p-4 font-mono text-xs">
-          <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+        <div className="my-6 flex flex-col gap-3 rounded-xl border border-fg/[0.08] bg-surface/90 p-4 font-mono text-xs">
+          <div className="flex items-center justify-between gap-4 border-b border-fg/[0.07] pb-2.5">
             <span className="text-muted">Render Mode</span>
             <span className="text-fg">Static SSG (App Router)</span>
           </div>
-          <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+          <div className="flex items-center justify-between gap-4 border-b border-fg/[0.07] pb-2.5">
             <span className="text-muted">Category</span>
             <span className={tone.text}>{category}</span>
           </div>
@@ -117,7 +117,7 @@ export function EditorialCover({
               {tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-muted"
+                  className="rounded-full border border-fg/10 px-2.5 py-0.5 font-mono text-[10px] text-muted"
                 >
                   {tag}
                 </span>
@@ -137,7 +137,7 @@ export function EditorialCover({
       {/* Subtle architectural dot matrix */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px] opacity-60"
+        className="surface-dots pointer-events-none absolute inset-0 opacity-65"
       />
 
       {/* Top pills row */}
@@ -149,7 +149,7 @@ export function EditorialCover({
           {category}
         </span>
         {indexLabel ? (
-          <span className="rounded-full border border-white/10 bg-ink/80 px-2.5 py-0.5 font-mono text-[10px] text-muted">
+          <span className="rounded-full border border-fg/10 bg-surface/85 px-2.5 py-0.5 font-mono text-[10px] text-muted">
             {indexLabel}
           </span>
         ) : null}
@@ -158,7 +158,7 @@ export function EditorialCover({
       {/* Center visual motif matching Figma editorial covers */}
       <div className="relative my-auto py-3">
         {resolvedVariant === "seo-mdx" ? (
-          <div className="rounded-xl border border-white/[0.08] bg-ink/85 p-3 font-mono text-[11px]">
+          <div className="rounded-xl border border-fg/[0.08] bg-surface/90 p-3 font-mono text-[11px]">
             <p className="truncate text-deco-blue">&lt;Article slug=&quot;seo-mdx&quot; /&gt;</p>
             <div className="mt-2.5 flex items-center justify-between text-[10px] text-muted">
               <span>MDX · SSG · METADATA</span>
@@ -168,7 +168,7 @@ export function EditorialCover({
         ) : null}
 
         {resolvedVariant === "budget" ? (
-          <div className="rounded-xl border border-white/[0.08] bg-ink/85 p-3 font-mono text-[11px]">
+          <div className="rounded-xl border border-fg/[0.08] bg-surface/90 p-3 font-mono text-[11px]">
             <p className="text-[10px] tracking-[0.14em] text-muted uppercase">SCOPE · ESTIMATION</p>
             <div className="mt-2.5 flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
@@ -188,21 +188,21 @@ export function EditorialCover({
         ) : null}
 
         {resolvedVariant === "vitals" ? (
-          <div className="rounded-xl border border-white/[0.08] bg-ink/85 p-3 font-mono">
+          <div className="rounded-xl border border-fg/[0.08] bg-surface/90 p-3 font-mono">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[10px] tracking-[0.12em] text-muted">
                 LCP · INP · CLS TARGET
               </span>
               <span className="font-display text-2xl leading-none text-deco-yellow">99 / 100</span>
             </div>
-            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-fg/10">
               <div className="h-full w-[92%] rounded-full bg-deco-yellow" />
             </div>
           </div>
         ) : null}
 
         {resolvedVariant === "minimal" ? (
-          <div className="rounded-xl border border-white/[0.08] bg-ink/85 p-3 font-mono text-[11px]">
+          <div className="rounded-xl border border-fg/[0.08] bg-surface/90 p-3 font-mono text-[11px]">
             <p className="truncate text-fg">&lt;Note slug=&quot;{slug}&quot; /&gt;</p>
             <p className="mt-1.5 truncate text-[10px] text-muted uppercase">
               {tags.slice(0, 3).join(" · ") || "ENGINEERING INSIGHT"}

@@ -46,14 +46,14 @@ export function About({ headingAs = "h2", showServices = true }: AboutProps) {
 
           <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-stretch md:gap-14">
             <Reveal className="relative self-start md:sticky md:top-28">
-              <div className="relative rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-2">
+              <div className="surface-card relative rounded-[28px] p-2">
                 <Media
                   src={aboutPhoto || undefined}
                   alt={t.about.portraitAlt}
                   label={t.about.photoPlaceholder}
                   className="aspect-[4/5] w-full rounded-[22px]"
                 />
-                <div className="absolute top-6 right-6 flex items-center gap-2 rounded-full border border-white/10 bg-ink/85 px-3 py-1.5 text-[11px]">
+                <div className="absolute top-6 right-6 flex items-center gap-2 rounded-full border border-fg/10 bg-ink/85 px-3 py-1.5 text-[11px]">
                   <span className="relative flex size-2">
                     <span className="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                     <span className="relative inline-flex size-2 rounded-full bg-accent" />
@@ -135,7 +135,7 @@ export function About({ headingAs = "h2", showServices = true }: AboutProps) {
                   <StaggerItem
                     as="li"
                     key={`${item.period}-${item.title}`}
-                    className="grid gap-2 border-t border-white/[0.08] py-6 md:grid-cols-[180px_minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8"
+                    className="grid gap-2 border-t border-fg/[0.08] py-6 md:grid-cols-[180px_minmax(0,1fr)_minmax(0,1.2fr)] md:gap-8"
                   >
                     <span className="font-mono text-xs tracking-[0.12em] text-muted">
                       {item.period}
@@ -153,17 +153,17 @@ export function About({ headingAs = "h2", showServices = true }: AboutProps) {
         </div>
 
         <div className="flex flex-col gap-7">
-          <div className="flex flex-col gap-3">
-            <SectionLabel>{t.stack.label}</SectionLabel>
-            <SectionHeading
-              lead={t.stack.lead}
-              accent={t.stack.accent}
-              className="font-display text-[clamp(48px,5.6vw,80px)] leading-[0.9]"
-            />
-            <Reveal>
-              <p className="max-w-[520px] text-[15px] leading-relaxed text-muted">
-                {t.stack.intro}
-              </p>
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-10">
+            <div className="flex flex-col gap-3">
+              <SectionLabel>{t.stack.label}</SectionLabel>
+              <SectionHeading
+                lead={t.stack.lead}
+                accent={t.stack.accent}
+                className="font-display text-[clamp(48px,5.6vw,80px)] leading-[0.9]"
+              />
+            </div>
+            <Reveal className="max-w-[460px] md:text-right">
+              <p className="text-[15px] leading-relaxed text-muted">{t.stack.intro}</p>
             </Reveal>
           </div>
           <Stack

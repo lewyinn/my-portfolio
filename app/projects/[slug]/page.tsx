@@ -136,27 +136,27 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <Reveal className="mt-8">
         {!project.cover && project.showcase ? (
           <div className="flex flex-col gap-3">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface-deep">
+            <div className="overflow-hidden rounded-2xl border border-fg/10 bg-surface-deep">
               {/* Window Chrome */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-ink/80 px-4 py-3 font-mono text-[11px] text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fg/[0.08] bg-surface/90 px-4 py-3 font-mono text-[11px] text-muted">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="size-2.5 rounded-full bg-white/15" />
+                    <span className="size-2.5 rounded-full bg-fg/15" />
+                    <span className="size-2.5 rounded-full bg-fg/15" />
                     <span className="size-2.5 rounded-full bg-accent/70" />
                   </span>
-                  <span className="rounded-md border border-white/[0.07] bg-surface px-2.5 py-0.5 text-fg/80">
+                  <span className="rounded-md border border-fg/[0.08] bg-surface-deep px-2.5 py-0.5 text-fg/80">
                     {project.showcase.domain}
                   </span>
                 </div>
-                <span className="rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] tracking-[0.14em] uppercase">
+                <span className="rounded-full border border-fg/10 px-2.5 py-0.5 text-[10px] tracking-[0.14em] uppercase">
                   {project.showcase.period}
                 </span>
               </div>
 
               {/* Dashboard Mockup Body */}
               <div className="grid md:grid-cols-[220px_minmax(0,1fr)]">
-                <aside className="border-b border-white/[0.08] bg-ink/50 p-4 md:border-r md:border-b-0 md:p-5">
+                <aside className="border-b border-fg/[0.08] bg-ink/50 p-4 md:border-r md:border-b-0 md:p-5">
                   <p className="font-mono text-xs font-semibold tracking-[0.18em] text-fg uppercase">
                     {project.showcase.sidebarTitle}
                   </p>
@@ -182,7 +182,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     {project.showcase.stats.map((stat) => (
                       <div
                         key={stat.label}
-                        className="rounded-xl border border-white/[0.07] bg-surface p-3.5"
+                        className="rounded-xl border border-fg/[0.08] bg-surface p-3.5"
                       >
                         <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
                           {stat.label}
@@ -194,11 +194,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.07] bg-surface p-4">
+                  <div className="rounded-xl border border-fg/[0.08] bg-surface p-4">
                     <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
                       AKTIVITAS TERKINI
                     </p>
-                    <ul className="mt-3 flex flex-col divide-y divide-white/[0.06]">
+                    <ul className="mt-3 flex flex-col divide-y divide-fg/[0.07]">
                       {project.showcase.activities.map((act) => (
                         <li
                           key={`${act.date}-${act.title}`}
@@ -280,7 +280,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                         href={member.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-sm text-fg transition-colors hover:border-white/20 hover:bg-white/[0.05]"
+                        className="group flex items-center justify-between gap-2 rounded-lg border border-fg/[0.08] bg-fg/[0.02] px-3 py-2 text-sm text-fg transition-colors hover:border-fg/20 hover:bg-fg/[0.05]"
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
                           <GitHubIcon className="size-4 shrink-0 text-muted transition-colors group-hover:text-accent" />

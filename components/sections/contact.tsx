@@ -27,7 +27,7 @@ export function Contact() {
           <Reveal delay={0.2}>
             <a
               href={contact.emailHref}
-              className="group relative inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-3 pr-6 pl-3 text-base transition-[border-color] duration-500 hover:border-white/30 md:text-xl"
+              className="group relative inline-flex items-center gap-3 rounded-full border border-fg/12 bg-fg/[0.03] py-3 pr-6 pl-3 text-base transition-[border-color] duration-500 hover:border-fg/30 md:text-xl"
             >
               <span className="flex size-9 items-center justify-center rounded-full bg-fg text-ink md:size-10">
                 <svg
@@ -60,7 +60,7 @@ export function Contact() {
               GITHUB
               <ArrowUpRightIcon className="size-3.5" />
             </a>
-            <span aria-hidden="true" className="text-white/25">
+            <span aria-hidden="true" className="text-fg/25">
               ·
             </span>
             <a

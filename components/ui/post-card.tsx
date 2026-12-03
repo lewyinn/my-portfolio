@@ -42,7 +42,7 @@ export function PostCard({ post, labels, index }: PostCardProps) {
       href={`/blog/${post.slug}`}
       className={`${cardClass} flex h-full flex-col hover:-translate-y-1`}
     >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.08]">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-fg/[0.08]">
         <EditorialCover
           slug={post.slug}
           category={post.category}
@@ -57,7 +57,7 @@ export function PostCard({ post, labels, index }: PostCardProps) {
         <span className="relative font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
           {formatDate(post.date, site.dateLocale)} · {post.readingTime} {labels.minRead}
         </span>
-        <h3 className="relative text-xl leading-snug font-semibold transition-colors duration-300 group-hover:text-white">
+        <h3 className="relative text-xl leading-snug font-semibold transition-colors duration-300 group-hover:text-accent">
           {post.title}
         </h3>
         <p className="relative line-clamp-2 text-sm leading-relaxed text-muted">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import type { Dictionary } from "@/lib/dictionary";
 import { nav } from "@/lib/site";
 
@@ -116,7 +117,7 @@ export function SiteHeader({ labels }: SiteHeaderProps) {
             <Logo href={home} blink className="min-h-11 text-[22px]" />
           </div>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-6 md:flex">
             <nav aria-label={labels.main}>
               <ul className="flex gap-8 text-sm text-muted">
                 {links.map((item) => {
@@ -145,13 +146,21 @@ export function SiteHeader({ labels }: SiteHeaderProps) {
                 })}
               </ul>
             </nav>
+            <ThemeToggle
+              switchToLight={labels.switchToLight}
+              switchToDark={labels.switchToDark}
+            />
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle
+              switchToLight={labels.switchToLight}
+              switchToDark={labels.switchToDark}
+            />
             <button
               type="button"
               className={`relative flex size-11 touch-manipulation items-center justify-center rounded-full border transition-[transform,border-color,background-color] duration-300 active:scale-90 motion-reduce:transition-colors ${
-                open ? "border-accent/50 bg-white/[0.06] text-fg" : "border-line text-fg"
+                open ? "border-accent/50 bg-fg/[0.06] text-fg" : "border-line text-fg"
               }`}
               aria-expanded={open}
               aria-controls="mobile-menu"

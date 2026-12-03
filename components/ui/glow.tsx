@@ -14,7 +14,7 @@ export function GlowOrb({
       aria-hidden="true"
       className={`pointer-events-none absolute rounded-full ${className}`}
       style={{
-        background: `radial-gradient(closest-side, rgba(255,255,255,${strength}), transparent)`,
+        background: `radial-gradient(closest-side, rgb(var(--theme-orb) / ${strength}), transparent)`,
       }}
     />
   );
@@ -26,7 +26,7 @@ export function SectionGlow() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fg/20 to-transparent"
       />
     </>
   );

@@ -15,7 +15,7 @@ import { t as dict, type Dictionary } from "@/lib/dictionary";
 function CornerArrow({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`flex size-11 items-center justify-center rounded-full border border-white/15 bg-ink/85 transition-[background-color,color,rotate] duration-500 group-hover:rotate-45 group-hover:bg-fg group-hover:text-ink ${className}`}
+      className={`flex size-11 items-center justify-center rounded-full border border-fg/15 bg-ink/85 transition-[background-color,color,rotate] duration-500 group-hover:rotate-45 group-hover:bg-fg group-hover:text-ink ${className}`}
     >
       <ArrowUpRightIcon strokeWidth={2.2} className="size-4" />
     </span>
@@ -82,21 +82,21 @@ function FeaturedPreview({
           "radial-gradient(circle at 50% 35%, rgb(94 242 176 / 0.12), transparent 68%)",
       }}
     >
-      <div className="w-full max-w-[440px] overflow-hidden rounded-xl border border-white/10 bg-ink/90 shadow-none">
-        <div className="flex items-center justify-between border-b border-white/[0.08] px-3.5 py-2.5 font-mono text-[10px] text-muted">
+      <div className="w-full max-w-[440px] overflow-hidden rounded-xl border border-fg/10 bg-surface/95 shadow-none">
+        <div className="flex items-center justify-between border-b border-fg/[0.08] px-3.5 py-2.5 font-mono text-[10px] text-muted">
           <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-white/20" />
-            <span className="size-2 rounded-full bg-white/20" />
+            <span className="size-2 rounded-full bg-fg/20" />
+            <span className="size-2 rounded-full bg-fg/20" />
             <span className="size-2 rounded-full bg-accent/70" />
           </span>
           <span className="truncate">{project.showcase.domain}</span>
           <span className="text-accent">LIVE</span>
         </div>
-        <div className="grid grid-cols-3 gap-2 border-b border-white/[0.06] p-3.5">
+        <div className="grid grid-cols-3 gap-2 border-b border-fg/[0.07] p-3.5">
           {project.showcase.stats.slice(0, 3).map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border border-white/[0.06] bg-surface p-2.5"
+              className="rounded-lg border border-fg/[0.07] bg-surface-deep p-2.5"
             >
               <p className="truncate font-mono text-[9px] text-muted uppercase">{stat.label}</p>
               <p className="mt-1 truncate text-xs font-semibold text-fg">{stat.value}</p>
@@ -107,7 +107,7 @@ function FeaturedPreview({
           {project.showcase.activities.slice(0, 2).map((act) => (
             <div
               key={act.title}
-              className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.05] bg-surface/60 px-3 py-2 text-[11px]"
+              className="flex items-center justify-between gap-2 rounded-lg border border-fg/[0.07] bg-surface-deep/70 px-3 py-2 text-[11px]"
             >
               <span className="truncate text-fg/90">{act.title}</span>
               <span className="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[9px] text-accent">
@@ -130,9 +130,9 @@ function FeaturedCard({ project, t, priority = false }: CardProps) {
       className={`${cardClass} grid rounded-3xl md:grid-cols-2`}
     >
       <div className={sheenClass} />
-      <div className="relative min-h-[280px] overflow-hidden border-b border-white/[0.08] md:min-h-[440px] md:border-r md:border-b-0">
+      <div className="relative min-h-[280px] overflow-hidden border-b border-fg/[0.08] md:min-h-[440px] md:border-r md:border-b-0">
         <FeaturedPreview project={project} t={t} priority={priority} />
-        <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-white/15 bg-ink/85 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.2em]">
+        <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-fg/15 bg-ink/85 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.2em]">
           <span className="size-1.5 rounded-full bg-accent" />
           {t.featured}
         </span>
@@ -140,7 +140,7 @@ function FeaturedCard({ project, t, priority = false }: CardProps) {
       <div className="relative flex flex-col justify-center gap-4 p-6 md:gap-5 md:p-10">
         <span
           aria-hidden="true"
-          className="absolute top-4 right-6 bg-gradient-to-b from-white/15 to-transparent bg-clip-text font-display text-7xl leading-none text-transparent md:top-6 md:right-8 md:text-[120px]"
+          className="absolute top-4 right-6 bg-gradient-to-b from-fg/15 to-transparent bg-clip-text font-display text-7xl leading-none text-transparent md:top-6 md:right-8 md:text-[120px]"
         >
           01
         </span>
@@ -187,44 +187,44 @@ function UpcomingProjectCard({
   return (
     <article className={`${cardClass} flex h-full flex-col`}>
       <div
-        className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.08] bg-surface-deep p-5"
+        className="relative aspect-[16/10] overflow-hidden border-b border-fg/[0.08] bg-surface-deep p-5"
         style={{ backgroundImage: tone.glow }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px] opacity-60"
+          className="surface-dots pointer-events-none absolute inset-0 opacity-65"
         />
 
         {/* Top-left simple Category Pill ("● SEGERA HADIR") */}
-        <span className="relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/85 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase">
+        <span className="relative inline-flex items-center gap-2 rounded-full border border-fg/15 bg-surface/90 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase">
           <span className={`size-1.5 rounded-full ${tone.dot}`} />
           {t.comingSoon}
         </span>
 
         {/* Top-right Badge ("02 · IN DEV", replaces arrow so non-clickable is obvious) */}
-        <span className="absolute top-5 right-5 rounded-full border border-white/10 bg-ink/85 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
+        <span className="absolute top-5 right-5 rounded-full border border-fg/10 bg-surface/90 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
           {numStr} · {t.inDev}
         </span>
 
-        {/* Mini Dark UI Blueprint Window */}
+        {/* Mini UI Blueprint Window */}
         <div
-          className={`relative mx-auto mt-5 w-full max-w-[360px] rounded-xl border bg-ink/90 p-3.5 ${tone.line}`}
+          className={`relative mx-auto mt-5 w-full max-w-[360px] rounded-xl border bg-surface/95 p-3.5 ${tone.line}`}
         >
-          <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2 font-mono text-[10px] text-muted">
+          <div className="flex items-center justify-between gap-2 border-b border-fg/[0.08] pb-2 font-mono text-[10px] text-muted">
             <span className="truncate">{fileLabel}</span>
             <span className="shrink-0 text-fg/80">{progressLabel}</span>
           </div>
           <div className="mt-3 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className={`h-2 w-24 rounded-full ${tone.bar}`} />
-              <span className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[9px] text-muted">
+              <span className="rounded border border-fg/10 px-1.5 py-0.5 font-mono text-[9px] text-muted">
                 {moduleTag}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2 pt-1">
-              <span className="h-8 rounded-lg border border-white/[0.06] bg-surface/80" />
-              <span className="h-8 rounded-lg border border-white/[0.06] bg-surface/80" />
-              <span className="h-8 rounded-lg border border-white/[0.06] bg-surface/80" />
+              <span className="h-8 rounded-lg border border-fg/[0.07] bg-surface-deep/85" />
+              <span className="h-8 rounded-lg border border-fg/[0.07] bg-surface-deep/85" />
+              <span className="h-8 rounded-lg border border-fg/[0.07] bg-surface-deep/85" />
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@ function UpcomingProjectCard({
         <h3 className="relative font-display text-[36px] leading-[0.95] uppercase">
           {t.comingSoon}
         </h3>
-        <div className="relative mt-auto flex items-center justify-between border-t border-white/[0.08] pt-3.5 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
+        <div className="relative mt-auto flex items-center justify-between border-t border-fg/[0.08] pt-3.5 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
           <span className="flex items-center gap-2">
             <span className={`size-1.5 rounded-full ${tone.dot}`} />
             {t.inProgressFooter}
@@ -260,14 +260,14 @@ function PublishedProjectCard({ project, index, t }: CardProps & { index: number
       href={`/projects/${project.slug}`}
       className={`${cardClass} flex h-full flex-col hover:-translate-y-1`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.08]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-fg/[0.08]">
         <Media
           src={project.cover}
           alt={`${project.title} ${t.screenshot}`}
           label={t.screenshot}
           className="absolute inset-0 transition-[scale] duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute top-3.5 left-3.5 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] uppercase">
+        <span className="absolute top-3.5 left-3.5 rounded-full border border-fg/15 bg-ink/85 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] uppercase">
           {project.category}
         </span>
         <CornerArrow className="absolute top-3 right-3" />
@@ -282,7 +282,7 @@ function PublishedProjectCard({ project, index, t }: CardProps & { index: number
           {project.title}
         </h3>
         <p className="relative text-sm leading-relaxed text-muted">{project.summary}</p>
-        <span className="relative mt-auto flex items-center gap-2 border-t border-white/[0.08] pt-3.5 text-[11px] font-semibold tracking-[0.2em] text-muted transition-colors group-hover:text-fg">
+        <span className="relative mt-auto flex items-center gap-2 border-t border-fg/[0.08] pt-3.5 text-[11px] font-semibold tracking-[0.2em] text-muted transition-colors group-hover:text-fg">
           {t.viewCase}
           <ArrowUpRightIcon strokeWidth={2.2} className="size-3" />
         </span>

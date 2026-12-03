@@ -27,19 +27,16 @@ export type StackGroup = {
   key: StackKey;
   /** Channel name, the same in every language. */
   name: string;
-  /** Distinct CLI command shown in Mixer terminal pill. */
-  command: string;
   tools: string[];
 };
 
-/** 4 Stack Mixer channels matching Figma 04 Stack Channels States. */
+/** 4 Stack categories for the Editorial Expandable Index. */
 export const stackGroups: StackGroup[] = [
   {
     num: "01",
     glyph: "</>",
     key: "frontend",
     name: "Frontend",
-    command: "compile --stack frontend --targets web,ui",
     tools: [
       "TypeScript",
       "Next.js",
@@ -56,7 +53,6 @@ export const stackGroups: StackGroup[] = [
     glyph: "{ }",
     key: "backend",
     name: "Backend",
-    command: "run --stack backend --services api,db",
     tools: ["Laravel", "Golang", "Node.js", "PostgreSQL", "Redis", "Python"],
   },
   {
@@ -64,7 +60,6 @@ export const stackGroups: StackGroup[] = [
     glyph: "[ ]",
     key: "mobile",
     name: "Mobile",
-    command: "build --stack mobile --targets ios,android",
     tools: ["React Native", "Flutter", "NativeWind"],
   },
   {
@@ -72,7 +67,6 @@ export const stackGroups: StackGroup[] = [
     glyph: "~",
     key: "tools",
     name: "Tools",
-    command: "sync --stack tools --env git,docker,iot",
     tools: ["Git & GitHub", "Docker", "Figma", "Linux", "ThingsBoard", "MQTT", "WebSocket"],
   },
 ];

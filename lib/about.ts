@@ -28,14 +28,14 @@ export const aboutPhoto = "/images/profile.png";
 export const about: AboutContent = {
   status: "Terbuka untuk kerja",
   intro:
-    "Software Engineer yang membangun produk nyata dari aplikasi web, mobile, hingga layanan API.",
+    "Software Developer yang membangun produk nyata dari aplikasi web, mobile, hingga layanan API.",
   bio: [
-    "Saya Moch. Ridho Kurniawan, bisa dipanggil Ridho, Software Engineer dengan latar pendidikan SIJA di SMK Negeri 1 Cibinong (2023-Sekarang).",
+    "Saya Moch. Ridho Kurniawan, bisa dipanggil Ridho, Software Developer dengan latar pendidikan SIJA di SMK Negeri 1 Cibinong (2023-Sekarang).",
     "Ketertarikan saya di dunia teknologi berawal dari rasa penasaran bagaimana sebuah aplikasi bekerja, mulai dari tampilan antarmuka hingga logika server di baliknya. Dari situ, saya terus mendalami pengembangan web, mobile, layanan API, serta database agar setiap produk berjalan cepat, rapi, dan nyaman digunakan.",
   ],
   facts: [
     { label: "Lokasi", value: "Bogor, Indonesia" },
-    { label: "Posisi", value: "Software Engineer" },
+    { label: "Posisi", value: "Software Developer" },
   ],
   stacksLabel: "Minat & Stack",
   stacks: [

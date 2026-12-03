@@ -6,7 +6,7 @@ type Variant = "primary" | "outline" | "solid";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent/85",
-  outline: "border border-white/15 bg-white/[0.03] text-fg hover:border-white/40",
+  outline: "border border-fg/15 bg-fg/[0.03] text-fg hover:border-fg/40",
   solid: "bg-fg text-ink hover:bg-fg/85",
 };
 

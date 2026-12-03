@@ -1,6 +1,6 @@
 # my-portfolio
 
-Repository website portfolio pribadi **Moch. Ridho Kurniawan** (Software Engineer).
+Repository website portfolio pribadi **Moch. Ridho Kurniawan** (Software Developer).
 
 ## Tech Stack
 
@@ -8,7 +8,7 @@ Repository website portfolio pribadi **Moch. Ridho Kurniawan** (Software Enginee
 - **Bahasa**: TypeScript
 - **Styling & Animasi**: Tailwind CSS v4, Motion, Lenis
 - **Konten (Proyek & Blog)**: Velite + MDX (`remark-gfm`, `rehype-pretty-code`, `shiki`)
-- **Quality & Testing**: Vitest, ESLint, Prettier
+- **Quality & Testing**: Vitest, ESLint
 
 ## Menjalankan Secara Lokal
 
