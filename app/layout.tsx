@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Geist, Geist_Mono } from "next/font/google";
-import "lenis/dist/lenis.css";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { BackToTop } from "@/components/layout/back-to-top";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { Providers } from "@/components/providers";
 import { t } from "@/lib/dictionary";
 import { site } from "@/lib/site";
 
@@ -20,17 +14,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
-  weight: "400",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.role}`,
-    template: `%s · ${site.name}`,
+    default: `${site.fullName}, ${site.role}`,
+    template: `%s | ${site.name}`,
   },
   description: t.meta.description,
   authors: [{ name: site.fullName, url: site.url }],
@@ -38,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.fullName,
-    locale: "id_ID",
+    locale: "en_US",
   },
   twitter: { card: "summary_large_image" },
   alternates: {
@@ -49,33 +37,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} h-full antialiased`}
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <meta name="color-scheme" content="light dark" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s}}catch(e){}`,
-          }}
-        />
-      </head>
       <body className="flex min-h-full flex-col font-sans">
-        <Providers>
-          <a
-            href="#main"
-            className="sr-only z-50 rounded-full bg-fg px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
-          >
-            {t.common.skip}
-          </a>
-          <SiteHeader labels={t.nav} />
-          <main id="main" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <SiteFooter />
-          <BackToTop label={t.common.backToTop} />
-          <ScrollProgress />
-        </Providers>
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-full bg-fg px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        >
+          {t.common.skip}
+        </a>
+        {children}
       </body>
     </html>
   );

@@ -1,89 +1,47 @@
 ---
 title: "Internity"
-subtitle: "Platform Manajemen & Monitoring PKL (Web & Mobile)"
-summary: "Platform web dan aplikasi mobile untuk mengelola seluruh siklus PKL sekolah, mitra perusahaan, presensi geofence, jurnal harian, penilaian, hingga sertifikat dan tracer alumni."
-category: "Web & Mobile · Education"
-year: "2025 - Sekarang"
+tagline: "Internship management and monitoring platform, on web and mobile."
+summary: "Web platform and mobile app that run the whole school internship cycle: partner companies, geofence attendance, daily journals, grading and certificates."
+category: "Web & Mobile, Education"
 order: 1
 featured: true
 status: "published"
 role: "Full-Stack Developer"
 projectType: "Web App & Mobile App"
 stack: ["Vue.js", "Flutter", "Laravel"]
-statusText: "Dalam Pengerjaan · 90%"
-tags: ["Web App", "Mobile App", "Vue.js", "Flutter", "Laravel"]
+statusText: "In progress, 90%"
 cover: "/images/internity-dashboard.png"
+coverAlt: "Internity school admin dashboard with attendance stats and placement charts"
+gallery:
+  src: "/images/internity-jurnal.png"
+  alt: "Internity daily journal recap table with filters and export buttons"
+  caption: "Daily journal recap"
 live: "https://internity.id"
+challenge: "Running a school internship program involves many roles at once: the platform admin, school and partnership staff, partner companies, students and their parents. Before Internity, student placement, location-based attendance, daily journals, industry grading, certificates and alumni tracking were scattered across documents and group chats."
+coreProblem: "Schools, partner companies, students and parents needed one multi-tenant data ecosystem that stays in sync in real time, through a web dashboard for management and a mobile app for daily activity."
+solution: "Internity is a multi-school SaaS platform (data isolated per school) that brings the whole internship flow together through a web app and a mobile app connected to one central API."
+features:
+  - title: "School, partner & admin dashboards"
+    body: "Real-time attendance stats, 7-day attendance trends, placement by major, partner MoU management and geofence settings per branch."
+  - title: "Geofence attendance, journals & exports"
+    body: "Location check-in on a Leaflet map with a MediaPipe selfie check, filtered daily journals and Excel, PDF and ZIP exports."
+  - title: "Grading, certificates & mobile app"
+    body: "Central grading flow, automatic certificates, alumni tracer and a Flutter app for students and parents with real-time push notifications."
+layersIntro: "All core modules are built and the project is in its final 90% stretch. The system is split into three integrated layers:"
+layers:
+  - label: "Web app"
+    body: "Vue 3 SPA with TypeScript, Vite, Tailwind CSS v4, shadcn-vue, Pinia, TanStack Query & Table and VeeValidate + Zod, plus ECharts, Leaflet geofence maps, MediaPipe selfie liveness, ID/EN i18n and real-time notifications."
+  - label: "Mobile app"
+    body: "Flutter app for students and parents: geofence + selfie attendance, daily journals, leave requests, guardian pairing and push notifications."
+  - label: "Backend & infra"
+    body: "Laravel 13 REST API on Octane + FrankenPHP with Sanctum auth, PostgreSQL + PgBouncer, Redis, MinIO storage, PDF and Excel generators and a Rust microservice for fast PDF/ZIP exports, all in Docker."
+tools:
+  ["Vue.js", "TypeScript", "Vite", "Tailwind CSS", "Pinia", "TanStack Query", "Leaflet", "ECharts", "Flutter", "Laravel", "PostgreSQL", "Redis", "MinIO", "Rust", "Docker", "Firebase FCM"]
 contributors:
-  - github: "lewyin"
-    name: "Ridho"
-    url: "https://github.com/lewyin"
-  - github: "Fruzh"
-    name: "Fauzan"
-    url: "https://github.com/Fruzh"
-  - github: "ershnir"
-    name: "Putri"
-    url: "https://github.com/ershnir"
+  - name: "Ridho"
+    github: "lewyinn"
+  - name: "Fauzan"
+    github: "Fruzh"
+  - name: "Putri"
+    github: "ershnir"
 ---
-
-## Tantangan Awal
-
-Pengelolaan Praktik Kerja Lapangan (PKL) di sekolah melibatkan banyak peran sekaligus: Superadmin platform, Admin Sekolah & Hubin, Admin Perusahaan mitra, Siswa peserta, hingga Orang Tua/Wali. Sebelum sistem terpadu hadir, penempatan siswa di perusahaan mitra, verifikasi kehadiran berbasis lokasi, pencatatan jurnal harian, evaluasi nilai industri, sampai penerbitan sertifikat dan tracer alumni masih terpisah di banyak dokumen serta grup chat.
-
-<Callout title="INTI MASALAH">
-  Sekolah, perusahaan mitra, siswa, dan orang tua membutuhkan satu ekosistem data PKL multi-tenant
-  yang sinkron secara real-time, baik lewat dashboard web untuk manajemen maupun aplikasi mobile
-  untuk aktivitas harian.
-</Callout>
-
-## Solusi & Fitur Utama
-
-Internity dibangun sebagai platform SaaS multi-sekolah (isolasi data per `school_id`) yang menyatukan seluruh alur PKL dari hulu ke hilir melalui web app dan aplikasi mobile yang terhubung ke satu API terpusat.
-
-<BentoGrid
-  items={[
-    {
-      title: "Dashboard Sekolah, Mitra & Superadmin",
-      desc: "Statistik kehadiran real-time, tren presensi 7 hari terakhir, sebaran penempatan per jurusan, manajemen MoU perusahaan, hingga pengaturan lokasi dan geofence cabang.",
-    },
-    {
-      title: "Presensi Geofence, Jurnal & Ekspor",
-      desc: "Validasi kehadiran berbasis peta Leaflet + swafoto MediaPipe, rekap jurnal harian terfilter per pembimbing/kelas, serta ekspor rekap Excel, PDF, dan dokumentasi ZIP.",
-    },
-    {
-      title: "Penilaian, Sertifikat & Aplikasi Mobile",
-      desc: "Alur penilaian terpusat, penerbitan sertifikat otomatis, tracer alumni, dan aplikasi Flutter untuk siswa serta orang tua yang terhubung dengan notifikasi push real-time.",
-    },
-  ]}
-/>
-
-![Tampilan Rekap Jurnal Harian Internity](/images/internity-jurnal.png)
-
-## Peran & Tech Stack
-
-Seluruh modul utama sudah selesai dibangun dan saat ini berada pada tahap finalisasi progress 90%. Di proyek ini, arsitektur sistem dipecah menjadi tiga layer yang saling terintegrasi:
-
-- **Web App (`Vue.js`)**: Antarmuka SPA menggunakan Vue 3, TypeScript, Vite, Tailwind CSS v4, shadcn-vue (Reka UI), Pinia, TanStack Query & Table, serta VeeValidate + Zod. Dilengkapi visualisasi grafik ECharts, peta lokasi geofence Leaflet, verifikasi liveness selfie MediaPipe, multi-bahasa `vue-i18n` (ID/EN), serta notifikasi real-time via Laravel Echo (Pusher WebSocket) dan Firebase FCM.
-- **Mobile App (`Flutter`)**: Aplikasi Android/iOS untuk siswa dan orang tua dalam melakukan presensi geofence + selfie, pengisian jurnal harian, pengajuan izin, pairing wali (_guardian monitoring_), hingga menerima notifikasi push langsung.
-- **Backend & Infrastruktur (`Laravel`)**: REST API berbasis Laravel 13 & PHP 8.3 yang berjalan di atas Laravel Octane + FrankenPHP dengan autentikasi Laravel Sanctum, PostgreSQL + PgBouncer, Redis, MinIO (object storage S3 untuk file lampiran dan media), `barryvdh/laravel-dompdf` & `PhpSpreadsheet` untuk generator dokumen, serta microservice Rust (`data-stream`) untuk pemrosesan ekspor PDF/ZIP berkecepatan tinggi di dalam container Docker.
-
-<StackChips
-  items={[
-    "Vue.js",
-    "TypeScript",
-    "Vite",
-    "Tailwind CSS",
-    "Pinia",
-    "TanStack Query",
-    "Leaflet",
-    "ECharts",
-    "Flutter",
-    "Laravel",
-    "PostgreSQL",
-    "Redis",
-    "MinIO",
-    "Rust",
-    "Docker",
-    "Firebase FCM",
-  ]}
-/>

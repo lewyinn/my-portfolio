@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import * as runtime from "react/jsx-runtime";
 import { t } from "@/lib/dictionary";
-import { BentoGrid, StackChips } from "./bento-grid";
 import { Callout } from "./callout";
 import { ChecklistCard } from "./checklist-card";
 import { CopyPre } from "./copy-pre";
@@ -17,7 +16,7 @@ function Img({ src, alt = "", width, height }: ComponentPropsWithoutRef<"img">) 
       width={Number(width) || 1600}
       height={Number(height) || 900}
       sizes="(min-width: 768px) 720px, 100vw"
-      className="h-auto w-full rounded-xl border border-line"
+      className="h-auto w-full rounded-[14px] border border-line"
     />
   );
 }
@@ -32,7 +31,7 @@ function Pre(props: ComponentPropsWithoutRef<"pre">) {
   return <CopyPre labels={{ copy: t.common.copy, copied: t.common.copied }} {...props} />;
 }
 
-const components = { a: Anchor, img: Img, pre: Pre, Callout, ChecklistCard, BentoGrid, StackChips };
+const components = { a: Anchor, img: Img, pre: Pre, Callout, ChecklistCard };
 
 type RenderMDX = (props: { components?: typeof components }) => ReactNode;
 

@@ -31,9 +31,9 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escape(site.fullName)} · Blog</title>
+    <title>${escape(site.fullName)}, Blog</title>
     <link>${site.url}/blog</link>
-    <description>${escape(t.meta.description)}</description>
+    <description>${escape(t.blog.description)}</description>
     <language>id</language>${lastBuild}
 ${items}
   </channel>

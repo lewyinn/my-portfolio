@@ -1,79 +1,43 @@
 ---
 title: "Republik Bimbel"
-subtitle: "Platform Bimbel, Simulasi Ujian CBT & CMS Admin"
-summary: "Website resmi bimbingan belajar, sistem simulasi ujian online (CBT & TKA) untuk siswa terdaftar maupun peserta umum, serta dashboard admin lengkap berbasis Laravel 12."
-category: "Web App · EdTech"
-year: "2026"
+tagline: "Tutoring center website, CBT exam simulator and admin CMS."
+summary: "Tutoring center website with an online exam (CBT) simulator for students and public tryouts, plus a full admin CMS."
+category: "Web App, EdTech"
 order: 2
 status: "published"
 role: "Full-Stack Developer"
-projectType: "Web App, Portal CBT & CMS"
+projectType: "Web App, CBT Portal & CMS"
 stack: ["Laravel", "Blade", "MySQL", "Redis"]
-statusText: "Produksi · Live"
-tags: ["Web App", "Laravel", "CBT Online", "CMS"]
+statusText: "Live in production"
 cover: "/images/republik-bimbel-home.png"
+coverAlt: "Republik Bimbel homepage hero inviting students to prepare for exams"
+gallery:
+  src: "/images/republik-bimbel-ujian.png"
+  alt: "Republik Bimbel list of available CBT exam simulations"
+  caption: "CBT exam simulation list"
 live: "https://republikbimbel.com"
+challenge: "Republik Bimbel needed one web platform that works as the tutoring center profile and news hub, and also runs stable online exam simulations for registered students and public tryout participants, while making it easy for teachers and admins to manage question banks and exam results."
+coreProblem: "Online tryouts must never lose answers when the connection or tab drops, keep registered student sessions apart from public simulation sessions, and give admins fast analytics to spot the hardest questions."
+solution: "Everything runs in one Laravel monolith: a public CMS landing page, the student exam portal, open exam simulations without an account, and an admin analytics dashboard."
+features:
+  - title: "Exam portal & auto-save"
+    body: "Four question types, 6-character exam tokens, shuffled questions, 30-second auto-save and sendBeacon when a tab is closed or switched."
+  - title: "Public simulation & CMS"
+    body: "Public participants fill in a short form to try the CBT simulation, next to a CMS for news, teachers, gallery, testimonials, sitemap and JSON-LD SEO."
+  - title: "Question bank & hardest questions"
+    body: "TinyMCE editor with image upload, token management, Excel import and export through a Redis queue, AJAX live search and a hardest-question recap."
+layersIntro: "I handled full-stack development, the CBT exam flow and admin panel, Redis tag caching and the Docker production deployment:"
+layers:
+  - label: "Backend & core"
+    body: "Laravel 12 on PHP 8.2/8.4 with MVC, MySQL 8.0, Redis 7 for tagged cache and import/export queue workers, and Laravel Excel for score reports and question analysis."
+  - label: "Frontend & UI"
+    body: "Laravel Blade, Bootstrap 5, Vite + Tailwind CSS v4, jQuery with a custom AJAX live table, TinyMCE, ApexCharts, Fancybox and SweetAlert."
+  - label: "Infra & deploy"
+    body: "Docker Compose with separate containers for Nginx, PHP-FPM, the Redis queue worker, MySQL 8.0 and Redis 7 Alpine."
+tools: ["Laravel", "PHP", "Blade", "Bootstrap 5", "Tailwind CSS", "Vite", "MySQL", "Redis", "Docker", "Nginx"]
 contributors:
-  - github: "lewyin"
-    name: "Ridho"
-    url: "https://github.com/lewyin"
-  - github: "Zastaa"
-    name: "Agung"
-    url: "https://github.com/Zastaa"
+  - name: "Ridho"
+    github: "lewyinn"
+  - name: "Agung"
+    github: "Zastaa"
 ---
-
-## Tantangan Awal
-
-Republik Bimbel membutuhkan platform web terpadu yang tidak hanya menjadi halaman profil lembaga bimbingan belajar dan pusat informasi berita, tetapi juga mampu menyelenggarakan simulasi ujian online (_Computer Assisted Test_ / TKA) yang stabil untuk siswa reguler maupun peserta tryout umum, sekaligus memudahkan tim pengajar dan admin mengolah bank soal serta rekap hasil ujian.
-
-<Callout title="INTI MASALAH">
-  Pelaksanaan tryout online menuntut mekanisme anti-kehilangan jawaban saat koneksi atau tab
-  terganggu, isolasi antara sesi siswa terdaftar dan peserta simulasi umum, serta analitik cepat
-  untuk mengidentifikasi butir soal tersulit.
-</Callout>
-
-## Solusi & Fitur Utama
-
-Sistem dibangun dalam satu aplikasi web monolitik Laravel yang mencakup landing page CMS publik, portal ujian siswa, simulasi ujian terbuka tanpa login akun, hingga dashboard analitik admin.
-
-<BentoGrid
-  items={[
-    {
-      title: "Portal Ujian & Auto-Save",
-      desc: "Mendukung 4 tipe soal (PG tunggal/kompleks dan Benar-Salah tunggal/kompleks), token ujian 6 karakter, pengacakan soal, auto-save 30 detik, dan sendBeacon saat pindah atau menutup tab.",
-    },
-    {
-      title: "Simulasi Umum & CMS Publik",
-      desc: "Peserta umum cukup mengisi data diri singkat untuk mencoba simulasi CBT, berdampingan dengan CMS publik berita, pengajar, galeri, testimoni, sitemap, dan JSON-LD SEO.",
-    },
-    {
-      title: "Bank Soal & Analisis Soal Tersulit",
-      desc: "Editor soal berbasis TinyMCE upload gambar, manajemen token, import siswa & export Excel via queue worker Redis, live search AJAX tanpa reload, serta tab rekap urutan soal tersulit.",
-    },
-  ]}
-/>
-
-![Daftar Simulasi Ujian CBT Republik Bimbel](/images/republik-bimbel-ujian.png)
-
-## Peran & Tech Stack
-
-Saya mengerjakan pengembangan sistem full-stack, perancangan alur ujian CBT dan panel admin, optimasi query caching menggunakan Redis tag, hingga penyiapan deployment container Docker untuk produksi:
-
-- **Backend & Core (`Laravel 12`)**: Dibangun dengan Laravel 12 dan PHP 8.2/8.4 menggunakan arsitektur MVC, database MySQL 8.0, Redis 7 untuk `Cache::tags` dan background queue worker import/export, serta `maatwebsite/excel` untuk laporan hasil nilai dan analisis soal tersulit.
-- **Frontend & UI (`Blade`)**: Memakai Laravel Blade, Bootstrap 5, Vite + Tailwind CSS v4, jQuery dengan engine AJAX live table kustom (`DOMParser`) untuk pencarian/filter tanpa reload, TinyMCE, ApexCharts, Fancybox, dan SweetAlert.
-- **Infrastruktur & Deployment**: Berjalan di atas Docker Compose dengan container terpisah untuk `Nginx`, `PHP-FPM`, `Redis Queue Worker`, `MySQL 8.0`, dan `Redis 7 Alpine`.
-
-<StackChips
-  items={[
-    "Laravel",
-    "PHP",
-    "Blade",
-    "Bootstrap 5",
-    "Tailwind CSS",
-    "Vite",
-    "MySQL",
-    "Redis",
-    "Docker",
-    "Nginx",
-  ]}
-/>
