@@ -23,8 +23,8 @@ export const experience = [
 ];
 
 export const stack = [
-  { label: "Frontend", items: ["TypeScript", "Next.js", "Vue.js", "React", "Tailwind CSS"] },
-  { label: "Backend", items: ["Laravel", "Golang", "Node.js", "PostgreSQL", "Redis", "Python"] },
+  { label: "Frontend", items: ["JavaScript", "TypeScript", "Next.js", "Vue.js", "React", "Tailwind CSS"] },
+  { label: "Backend", items: ["Laravel", "Golang", "Python", "Node.js", "PostgreSQL"] },
   { label: "Mobile", items: ["Flutter", "React Native"] },
-  { label: "Tools", items: ["Git", "Docker", "Figma", "Linux", "ThingsBoard", "MQTT"] },
+  { label: "Tools", items: ["Git", "Docker", "Figma", "Linux", "ThingsBoard", "MQTT", "Redis", "WebSocket"] },
 ];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Pill } from "@/components/site/pill";
+import { TechPill } from "@/components/site/tech-pill";
 import { experience, stack } from "@/lib/about";
 import { t } from "@/lib/dictionary";
 
@@ -40,13 +40,22 @@ export default function AboutTab() {
         <h2 id="stack" className="text-[17px] font-semibold">
           {t.about.stack}
         </h2>
-        <dl className="mt-4 flex flex-col gap-3.5">
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {stack.map((group) => (
-            <div key={group.label} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-              <dt className={labelClass}>{group.label}</dt>
+            <div
+              key={group.label}
+              className="group flex flex-col gap-4 rounded-xl border border-line bg-surface p-[18px] transition-colors hover:border-white/25 hover:bg-white/[0.03]"
+            >
+              <dt className="flex items-center justify-between font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
+                <span className="flex items-center gap-2 text-soft transition-colors group-hover:text-fg">
+                  <span aria-hidden="true" className="size-1.5 rounded-[1px] bg-level-3 transition-colors group-hover:bg-fg" />
+                  {group.label}
+                </span>
+                <span className="text-faint">{String(group.items.length).padStart(2, "0")}</span>
+              </dt>
               <dd className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <Pill key={item}>{item}</Pill>
+                  <TechPill key={item} name={item} />
                 ))}
               </dd>
             </div>

@@ -93,6 +93,61 @@ body {
   outline-offset: 3px;
 }
 
+html[data-intro="seen"] .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+.glitch {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    color: var(--color-level-3);
+    animation: glitch-slice 0.32s steps(2) infinite;
+  }
+
+  &::after {
+    color: var(--color-level-2);
+    animation: glitch-slice 0.28s steps(2) infinite reverse;
+  }
+}
+
+@keyframes glitch-slice {
+  0% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translateX(-4px);
+  }
+  25% {
+    clip-path: inset(60% 0 15% 0);
+    transform: translateX(3px);
+  }
+  50% {
+    clip-path: inset(35% 0 45% 0);
+    transform: translateX(-2px);
+  }
+  75% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translateX(4px);
+  }
+  100% {
+    clip-path: inset(0 0 85% 0);
+    transform: translateX(-3px);
+  }
+}
+
 .prose-article {
   font-size: 1.0625rem;
   line-height: 1.75;

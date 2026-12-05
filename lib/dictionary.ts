@@ -56,6 +56,11 @@ export const t = {
     more: "more posts.",
     description: "Catatan seputar web development, performa dan bisnis digital.",
   },
+  contact: {
+    heading: "drop me a line.",
+    body: "Write it, fold it, send it over. It lands straight in my inbox.",
+    cta: "Write an email",
+  },
   notFound: {
     title: "Page not found",
     body: "This page doesn't exist or has moved.",

@@ -13,7 +13,7 @@ export function PageShell({ variant, children }: PageShellProps) {
   const profile = variant === "profile";
 
   return (
-    <div className="relative flex flex-1 flex-col">
+    <div className="relative flex flex-1 flex-col overflow-x-clip">
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-x-0 top-0 [mask-image:linear-gradient(to_bottom,black_65%,transparent)] ${

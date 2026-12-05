@@ -23,7 +23,29 @@ export type GitHubStats = {
   busiest: ContributionDay | null;
   weeks: CalendarCell[][];
   months: { label: string; column: number }[];
+  monthly: number[];
+  weekdays: number[];
+  recent: ContributionDay[];
 };
+
+export function monthlyTotals(days: readonly ContributionDay[]) {
+  const totals = Array<number>(12).fill(0);
+  for (const day of days) totals[Number(day.date.slice(5, 7)) - 1] += day.count;
+  return totals;
+}
+
+export function weekdayTotals(days: readonly ContributionDay[]) {
+  const totals = Array<number>(7).fill(0);
+  for (const day of days) totals[new Date(`${day.date}T00:00:00Z`).getUTCDay()] += day.count;
+  return totals;
+}
+
+export function recentDays(days: readonly ContributionDay[], today: string, count: number) {
+  return days
+    .filter((day) => day.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-count);
+}
 
 export function currentStreak(days: readonly ContributionDay[], today: string): number {
   const sorted = days.filter((day) => day.date <= today).sort((a, b) => a.date.localeCompare(b.date));
@@ -72,5 +94,8 @@ export function summarize(data: ContributionData, today: string): GitHubStats {
     busiest: busiestDay(data.days),
     weeks,
     months,
+    monthly: monthlyTotals(data.days),
+    weekdays: weekdayTotals(data.days),
+    recent: recentDays(data.days, today, 14),
   };
 }

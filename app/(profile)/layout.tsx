@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/site/contact-section";
 import { GitHubStats } from "@/components/site/github-stats";
 import { PageShell } from "@/components/site/page-shell";
 import { ProfileHeader } from "@/components/site/profile-header";
@@ -30,6 +31,7 @@ export default function ProfileLayout({ children }: LayoutProps<"/">) {
       <GitHubStats />
       <ProfileTabs label={t.tabs.label} tabs={tabs} />
       <div className="pt-8">{children}</div>
+      <ContactSection />
     </PageShell>
   );
 }

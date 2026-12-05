@@ -7,6 +7,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/ui/icons";
+import { GlitchName } from "@/components/ui/glitch-name";
 import { bio } from "@/lib/about";
 import { t } from "@/lib/dictionary";
 import { site, socials } from "@/lib/site";
@@ -20,6 +21,9 @@ const icons: Record<(typeof socials)[number]["key"], ComponentType<SVGProps<SVGS
   email: MailIcon,
 };
 
+const names = [site.fullName, site.handle] as const;
+const holds = [4200, 2200] as const;
+
 export function ProfileHeader() {
   return (
     <section>
@@ -32,7 +36,8 @@ export function ProfileHeader() {
         className="size-[120px] rounded-full object-cover ring-[5px] ring-ink"
       />
       <h1 className="mt-4 text-[34px] leading-tight font-bold tracking-[-0.035em] sm:text-[40px]">
-        {site.fullName}
+        <span className="sr-only">{site.fullName}</span>
+        <GlitchName names={names} holds={holds} />
       </h1>
       <p className="mt-1.5 text-base text-muted">{site.role}</p>
 

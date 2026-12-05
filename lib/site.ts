@@ -1,6 +1,7 @@
 export const site = {
   name: "Ridho",
   fullName: "Moch. Ridho Kurniawan",
+  handle: "lewyinn",
   role: "Software Developer",
   location: "Bogor, Indonesia",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
