@@ -1,0 +1,32 @@
+---
+title: "Taktika"
+tagline: "Multi-tenant SaaS for tutoring centers: management, question bank and CAT exams."
+summary: "Multi-tenant SaaS for tutoring centers: teacher and student management, a question bank with KaTeX formulas, and CAT exams with shareable tryouts."
+category: "SaaS, EdTech"
+order: 3
+status: "in-development"
+role: "Full-Stack Developer"
+projectType: "SaaS Web App"
+stack: ["React", "Go", "PostgreSQL", "Redis"]
+statusText: "In development, MVP 1"
+challenge: "Taktika grows the exam logic from the Republik Bimbel system into a platform any tutoring center can sign up for. Each center needs its own space for teachers, students, question banks and exams, without running its own server."
+coreProblem: "Many tutoring centers share one platform, so data, cache and file storage must be isolated per tenant, with fine-grained roles and quotas per plan, while keeping the CAT exam engine reliable."
+solution: "A shared-schema multi-tenant SaaS where centers self-register on a 14-day trial and get four areas: the marketing site, shareable public tryouts per center, a student portal and a workspace for owners and teachers."
+features:
+  - title: "Workspace & platform console"
+    body: "Owners and teachers manage staff, students, classes, exams, tokens and results; the super admin manages plans, tenants and audit logs."
+  - title: "CAT engine with KaTeX"
+    body: "Four question types written in a Tiptap editor with KaTeX formulas, random order, flag-for-review, auto-save and detailed result breakdowns."
+  - title: "Shareable public tryouts"
+    body: "Each center gets a public tryout link: quick sign-up, a 32-character access token, the full CAT screen and automatic cleanup after 3 days."
+layersIntro: "Taktika is split into two repositories, a Go API and a React single-page app:"
+layers:
+  - label: "Frontend"
+    body: "React 19, TypeScript and Vite with TanStack Query, Zustand for client state, a Tiptap + KaTeX question editor and a Tactical Navy & Teal design system."
+  - label: "Backend"
+    body: "Laravel Go API with layered services, UUIDv7 keys, granular resource:action RBAC and per-tenant cache tags."
+  - label: "Data & infra"
+    body: "PostgreSQL 17, Redis 7 for cache, rate limits and queues, MinIO S3 storage per tenant, and Excel import jobs."
+tools:
+  ["React", "TypeScript", "Vite", "TanStack Query", "Zustand", "Tiptap", "KaTeX", "Go", "Laravel Go", "PostgreSQL", "Redis", "MinIO", "Docker"]
+---

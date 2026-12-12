@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui/button-link";
-import { Container } from "@/components/ui/container";
+import Link from "next/link";
+import { PageShell } from "@/components/site/page-shell";
 import { PixelR } from "@/components/ui/pixel-r";
 import { t } from "@/lib/dictionary";
 
@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="flex flex-1 flex-col items-center justify-center gap-6 py-24 text-center">
-      <PixelR size={7} gap={2} />
-      <h1 className="font-display text-[clamp(96px,18vw,220px)] leading-[0.85]">
-        4<span className="text-accent">0</span>4
-      </h1>
-      <p className="max-w-md leading-relaxed text-muted">{t.notFound.body}</p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <ButtonLink href="/" variant="primary" arrow>
+    <PageShell variant="detail">
+      <div className="flex flex-col items-start gap-5">
+        <PixelR size={7} gap={2} />
+        <h1 className="text-[56px] leading-none font-bold tracking-[-0.04em]">404.</h1>
+        <p className="text-lg text-muted">{t.notFound.body}</p>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-full bg-fg px-4 text-sm font-semibold text-ink transition-opacity hover:opacity-85"
+        >
           {t.notFound.home}
-        </ButtonLink>
-        <ButtonLink href="/blog">{t.notFound.blog}</ButtonLink>
+        </Link>
       </div>
-    </Container>
+    </PageShell>
   );
 }

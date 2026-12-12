@@ -2,16 +2,14 @@ import { ImageResponse } from "next/og";
 
 export const ogSize = { width: 1200, height: 630 };
 
-// Night Mint tokens (ImageResponse cannot read CSS variables).
 const colors = {
-  ink: "#0a0a0a",
-  line: "#2a2a2a",
-  fg: "#f0f0ee",
-  muted: "#8c8c8a",
-  accent: "#5ef2b0",
+  ink: "#000000",
+  line: "#1f1f1f",
+  fg: "#ffffff",
+  muted: "#8a8a8a",
+  accent: "#ffffff",
 };
 
-/** Shared Open Graph card: label, big title, and the "ridho" wordmark. */
 export function renderOgImage({ label, title }: { label: string; title: string }) {
   return new ImageResponse(
     <div
@@ -36,8 +34,7 @@ export function renderOgImage({ label, title }: { label: string; title: string }
           fontSize: title.length > 40 ? 76 : 104,
           fontWeight: 800,
           lineHeight: 1,
-          letterSpacing: -2,
-          textTransform: "uppercase",
+          letterSpacing: -3,
         }}
       >
         {title}
